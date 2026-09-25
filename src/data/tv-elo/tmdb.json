@@ -1,0 +1,708 @@
+{
+  "fetched_at": "2026-09-25",
+  "shows": {
+    "1": {
+      "title": "Breaking Bad",
+      "tmdb_id": 1396,
+      "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+      "tmdb_name": "Breaking Bad",
+      "tmdb_first_air_date": "2008-01-20"
+    },
+    "2": {
+      "title": "The Wire",
+      "tmdb_id": 1438,
+      "poster_path": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+      "tmdb_name": "The Wire",
+      "tmdb_first_air_date": "2002-06-02"
+    },
+    "3": {
+      "title": "Mad Men",
+      "tmdb_id": 1104,
+      "poster_path": "/5jOedTeytYzlJZwU66MFjmLHhHX.jpg",
+      "tmdb_name": "Mad Men",
+      "tmdb_first_air_date": "2007-07-19"
+    },
+    "4": {
+      "title": "Succession",
+      "tmdb_id": 76331,
+      "poster_path": "/z0XiwdrCQ9yVIr4O0pxzaAYRxdW.jpg",
+      "tmdb_name": "Succession",
+      "tmdb_first_air_date": "2018-06-03"
+    },
+    "5": {
+      "title": "Fleabag",
+      "tmdb_id": 67070,
+      "poster_path": "/vFn0nLPcIggPH5LTWWaJ2hcsGlc.jpg",
+      "tmdb_name": "Fleabag",
+      "tmdb_first_air_date": "2016-07-21"
+    },
+    "6": {
+      "title": "Game of Thrones",
+      "tmdb_id": 1399,
+      "poster_path": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+      "tmdb_name": "Game of Thrones",
+      "tmdb_first_air_date": "2011-04-17"
+    },
+    "7": {
+      "title": "Veep",
+      "tmdb_id": 2947,
+      "poster_path": "/cdd78fGdaA3EbK2ToZRWcaaB1fx.jpg",
+      "tmdb_name": "Veep",
+      "tmdb_first_air_date": "2012-04-22"
+    },
+    "8": {
+      "title": "30 Rock",
+      "tmdb_id": 4608,
+      "poster_path": "/eYYQWACx7ttUzRwTNYuo6zveqpE.jpg",
+      "tmdb_name": "30 Rock",
+      "tmdb_first_air_date": "2006-10-11"
+    },
+    "9": {
+      "title": "Curb Your Enthusiasm",
+      "tmdb_id": 4546,
+      "poster_path": "/pjRRB1NCFJzCb0euvpia4rKDov1.jpg",
+      "tmdb_name": "Curb Your Enthusiasm",
+      "tmdb_first_air_date": "2000-10-15"
+    },
+    "10": {
+      "title": "Atlanta",
+      "tmdb_id": 65495,
+      "poster_path": "/8HZyGMnPLVVb00rmrh6A2SbK9NX.jpg",
+      "tmdb_name": "Atlanta",
+      "tmdb_first_air_date": "2016-09-06"
+    },
+    "11": {
+      "title": "The Office (U.S.)",
+      "tmdb_id": 2316,
+      "poster_path": "/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg",
+      "tmdb_name": "The Office",
+      "tmdb_first_air_date": "2005-03-24"
+    },
+    "12": {
+      "title": "Arrested Development",
+      "tmdb_id": 4589,
+      "poster_path": "/p4r4RD7RsNcJVoz0H6z3dBoTBtW.jpg",
+      "tmdb_name": "Arrested Development",
+      "tmdb_first_air_date": "2003-11-02"
+    },
+    "13": {
+      "title": "Girls",
+      "tmdb_id": 42282,
+      "poster_path": "/ikyT3hnELofnYRsPIqVGgUhDbOT.jpg",
+      "tmdb_name": "Girls",
+      "tmdb_first_air_date": "2012-04-15"
+    },
+    "14": {
+      "title": "Friday Night Lights",
+      "tmdb_id": 4278,
+      "poster_path": "/Eu7MzZY1DldJ683z7vLkILHNRD.jpg",
+      "tmdb_name": "Friday Night Lights",
+      "tmdb_first_air_date": "2006-10-03"
+    },
+    "15": {
+      "title": "Six Feet Under",
+      "tmdb_id": 1274,
+      "poster_path": "/sCgzLaVlFy8KxtxRPvt1V5MNTDb.jpg",
+      "tmdb_name": "Six Feet Under",
+      "tmdb_first_air_date": "2001-06-03"
+    },
+    "16": {
+      "title": "The Office (U.K.)",
+      "tmdb_id": 2996,
+      "poster_path": "/oX2JKE1RzAONMbYlujHx0hRAJo1.jpg",
+      "tmdb_name": "The Office",
+      "tmdb_first_air_date": "2001-07-09"
+    },
+    "17": {
+      "title": "The Americans",
+      "tmdb_id": 46533,
+      "poster_path": "/w1UBlxEXhbKe8sp0fxFZh7MqTce.jpg",
+      "tmdb_name": "The Americans",
+      "tmdb_first_air_date": "2013-01-30"
+    },
+    "18": {
+      "title": "I May Destroy You",
+      "tmdb_id": 102619,
+      "poster_path": "/9awmdcJsukBEY5Er8t4Vi1Ji7YX.jpg",
+      "tmdb_name": "I May Destroy You",
+      "tmdb_first_air_date": "2020-06-07"
+    },
+    "19": {
+      "title": "Chernobyl",
+      "tmdb_id": 87108,
+      "poster_path": "/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+      "tmdb_name": "Chernobyl",
+      "tmdb_first_air_date": "2019-05-06"
+    },
+    "20": {
+      "title": "The Crown",
+      "tmdb_id": 65494,
+      "poster_path": "/1M876KPjulVwppEpldhdc8V4o68.jpg",
+      "tmdb_name": "The Crown",
+      "tmdb_first_air_date": "2016-11-04"
+    },
+    "21": {
+      "title": "The White Lotus",
+      "tmdb_id": 111803,
+      "poster_path": "/gbSaK9v1CbcYH1ISgbM7XObD2dW.jpg",
+      "tmdb_name": "The White Lotus",
+      "tmdb_first_air_date": "2021-07-11"
+    },
+    "22": {
+      "title": "Lost",
+      "tmdb_id": 4607,
+      "poster_path": "/og6S0aTZU6YUJAbqxeKjCa3kY1E.jpg",
+      "tmdb_name": "Lost",
+      "tmdb_first_air_date": "2004-09-22"
+    },
+    "23": {
+      "title": "The Comeback",
+      "tmdb_id": 1999,
+      "poster_path": "/nFZF0ljINGUEa0wAW5d22Iqxjii.jpg",
+      "tmdb_name": "The Comeback",
+      "tmdb_first_air_date": "2005-06-05"
+    },
+    "24": {
+      "title": "Deadwood",
+      "tmdb_id": 1406,
+      "poster_path": "/fWwxYAuqY4Na7fKI3Qq2nFWCwG8.jpg",
+      "tmdb_name": "Deadwood",
+      "tmdb_first_air_date": "2004-03-21"
+    },
+    "25": {
+      "title": "The Leftovers",
+      "tmdb_id": 54344,
+      "poster_path": "/NKJdryIFHr245Umq6gXsf7oULW.jpg",
+      "tmdb_name": "The Leftovers",
+      "tmdb_first_air_date": "2014-06-29"
+    },
+    "26": {
+      "title": "Black Mirror",
+      "tmdb_id": 42009,
+      "poster_path": "/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg",
+      "tmdb_name": "Black Mirror",
+      "tmdb_first_air_date": "2011-12-04"
+    },
+    "27": {
+      "title": "Better Call Saul",
+      "tmdb_id": 60059,
+      "poster_path": "/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
+      "tmdb_name": "Better Call Saul",
+      "tmdb_first_air_date": "2015-02-08"
+    },
+    "28": {
+      "title": "Band of Brothers",
+      "tmdb_id": 4613,
+      "poster_path": "/pGzV187ogXzgJrvPRy2YPi29ofH.jpg",
+      "tmdb_name": "Band of Brothers",
+      "tmdb_first_air_date": "2001-09-09"
+    },
+    "29": {
+      "title": "Key & Peele",
+      "tmdb_id": 43082,
+      "poster_path": "/24csSdkE6gbYBCK6ngknvsJ1Zdj.jpg",
+      "tmdb_name": "Key & Peele",
+      "tmdb_first_air_date": "2012-01-31"
+    },
+    "30": {
+      "title": "Severance",
+      "tmdb_id": 95396,
+      "poster_path": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+      "tmdb_name": "Severance",
+      "tmdb_first_air_date": "2022-02-17"
+    },
+    "31": {
+      "title": "Survivor",
+      "tmdb_id": 14658,
+      "poster_path": "/Ap0qf8VxF9DW4NXLYvMmpg3WkdF.jpg",
+      "tmdb_name": "Survivor",
+      "tmdb_first_air_date": "2000-05-31"
+    },
+    "32": {
+      "title": "Andor",
+      "tmdb_id": 83867,
+      "poster_path": "/khZqmwHQicTYoS7Flreb9EddFZC.jpg",
+      "tmdb_name": "Andor",
+      "tmdb_first_air_date": "2022-09-21"
+    },
+    "33": {
+      "title": "Enlightened",
+      "tmdb_id": 34594,
+      "poster_path": "/aPd6u1Y5odygxtuxdfGD8TV3Uhw.jpg",
+      "tmdb_name": "Enlightened",
+      "tmdb_first_air_date": "2011-10-10"
+    },
+    "34": {
+      "title": "Schitt's Creek",
+      "tmdb_id": 61662,
+      "poster_path": "/iRfSzrPS5VYWQv7KVSEg2BZZL6C.jpg",
+      "tmdb_name": "Schitt's Creek",
+      "tmdb_first_air_date": "2015-01-13"
+    },
+    "35": {
+      "title": "True Detective",
+      "tmdb_id": 46648,
+      "season": 1,
+      "poster_path": "/gf5PFAwzcrRjd26zqcumqeMZV0W.jpg",
+      "tmdb_name": "True Detective",
+      "tmdb_first_air_date": "2014-01-12"
+    },
+    "36": {
+      "title": "The Pitt",
+      "tmdb_id": 250307,
+      "poster_path": "/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
+      "tmdb_name": "The Pitt",
+      "tmdb_first_air_date": "2025-01-09"
+    },
+    "37": {
+      "title": "Battlestar Galactica",
+      "tmdb_id": 1972,
+      "poster_path": "/99PJSbcO2LeM10uOGWeFihNp77j.jpg",
+      "tmdb_name": "Battlestar Galactica",
+      "tmdb_first_air_date": "2004-10-18"
+    },
+    "38": {
+      "title": "Homeland",
+      "tmdb_id": 1407,
+      "poster_path": "/6GAvS2e6VIRsms9FpVt33PsCoEW.jpg",
+      "tmdb_name": "Homeland",
+      "tmdb_first_air_date": "2011-10-02"
+    },
+    "39": {
+      "title": "Watchmen",
+      "tmdb_id": 79788,
+      "poster_path": "/m8rWq3j73ZGhDuSCZWMMoE9ePH1.jpg",
+      "tmdb_name": "Watchmen",
+      "tmdb_first_air_date": "2019-10-20"
+    },
+    "40": {
+      "title": "Adolescence",
+      "tmdb_id": 249042,
+      "poster_path": "/20i4nShZZg1g1VFHSB8xpaYM4r7.jpg",
+      "tmdb_name": "Adolescence",
+      "tmdb_first_air_date": "2025-03-13"
+    },
+    "41": {
+      "title": "Louie",
+      "tmdb_id": 32962,
+      "poster_path": "/ubWj0BLRV1UDP8ELnTr2is2Wl0Y.jpg",
+      "tmdb_name": "Louie",
+      "tmdb_first_air_date": "2010-06-29"
+    },
+    "42": {
+      "title": "Hacks",
+      "tmdb_id": 124101,
+      "poster_path": "/ca5XiEFgyGsI38QT3wEKa1QVGX.jpg",
+      "tmdb_name": "Hacks",
+      "tmdb_first_air_date": "2021-05-13"
+    },
+    "43": {
+      "title": "Peaky Blinders",
+      "tmdb_id": 60574,
+      "poster_path": "/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",
+      "tmdb_name": "Peaky Blinders",
+      "tmdb_first_air_date": "2013-09-12"
+    },
+    "44": {
+      "title": "BoJack Horseman",
+      "tmdb_id": 61222,
+      "poster_path": "/6JFWzlChcGgLiIUo2COgNlWGFKy.jpg",
+      "tmdb_name": "BoJack Horseman",
+      "tmdb_first_air_date": "2014-08-22"
+    },
+    "45": {
+      "title": "Happy Valley",
+      "tmdb_id": 61244,
+      "poster_path": "/xZK5iQSrn2mouZEk2PwyLPCwa4u.jpg",
+      "tmdb_name": "Happy Valley",
+      "tmdb_first_air_date": "2014-04-29"
+    },
+    "46": {
+      "title": "Broad City",
+      "tmdb_id": 60839,
+      "poster_path": "/fRu9zQFdWHjEVyHwnIYqm0LRoKA.jpg",
+      "tmdb_name": "Broad City",
+      "tmdb_first_air_date": "2014-01-22"
+    },
+    "47": {
+      "title": "Twin Peaks: The Return",
+      "tmdb_id": 1920,
+      "season": 3,
+      "poster_path": "/ei7odFMfdnNV9pr5LyfrAAQOFes.jpg",
+      "tmdb_name": "Twin Peaks",
+      "tmdb_first_air_date": "1990-04-08"
+    },
+    "48": {
+      "title": "House of Cards",
+      "tmdb_id": 1425,
+      "poster_path": "/hKWxWjFwnMvkWQawbhvC0Y7ygQ8.jpg",
+      "tmdb_name": "House of Cards",
+      "tmdb_first_air_date": "2013-02-01"
+    },
+    "49": {
+      "title": "Normal People",
+      "tmdb_id": 89905,
+      "poster_path": "/tbKSsFd4ImzUgbYolttkq4pmOPQ.jpg",
+      "tmdb_name": "Normal People",
+      "tmdb_first_air_date": "2020-04-26"
+    },
+    "50": {
+      "title": "Parks and Recreation",
+      "tmdb_id": 8592,
+      "poster_path": "/5IOj62y2Eb2ngyYmEn1IJ7bFhzH.jpg",
+      "tmdb_name": "Parks and Recreation",
+      "tmdb_first_air_date": "2009-04-09"
+    },
+    "51": {
+      "title": "The Good Place",
+      "tmdb_id": 66573,
+      "poster_path": "/qIhsuhoIYR5yTnDta0IL4senbeN.jpg",
+      "tmdb_name": "The Good Place",
+      "tmdb_first_air_date": "2016-09-19"
+    },
+    "52": {
+      "title": "Downton Abbey",
+      "tmdb_id": 33907,
+      "poster_path": "/cf9vkwFmwvdzBlcpAYEVQfsKoTp.jpg",
+      "tmdb_name": "Downton Abbey",
+      "tmdb_first_air_date": "2010-09-26"
+    },
+    "53": {
+      "title": "Stranger Things",
+      "tmdb_id": 66732,
+      "poster_path": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+      "tmdb_name": "Stranger Things",
+      "tmdb_first_air_date": "2016-07-15"
+    },
+    "54": {
+      "title": "The Bureau",
+      "tmdb_id": 62476,
+      "poster_path": "/pWd0ajqIsd92tcQEgYBC7nMpOrk.jpg",
+      "tmdb_name": "The Bureau",
+      "tmdb_first_air_date": "2015-04-27"
+    },
+    "55": {
+      "title": "Insecure",
+      "tmdb_id": 67883,
+      "poster_path": "/sGMwPIE6m9QI3LzCRXnZG8opZtB.jpg",
+      "tmdb_name": "Insecure",
+      "tmdb_first_air_date": "2016-10-09"
+    },
+    "56": {
+      "title": "Nathan for You",
+      "tmdb_id": 58957,
+      "poster_path": "/6tGXlz61c44onUg6EdRkbhjcaPA.jpg",
+      "tmdb_name": "Nathan for You",
+      "tmdb_first_air_date": "2013-02-28"
+    },
+    "57": {
+      "title": "I Think You Should Leave",
+      "tmdb_id": 88728,
+      "poster_path": "/26fMaTPRczCrTUOQ5svA1Db7l4h.jpg",
+      "tmdb_name": "I Think You Should Leave with Tim Robinson",
+      "tmdb_first_air_date": "2019-04-23"
+    },
+    "58": {
+      "title": "Chappelle's Show",
+      "tmdb_id": 713,
+      "poster_path": "/aHpTmNU2wLHokoVpzcnh2VQBJOI.jpg",
+      "tmdb_name": "Chappelle's Show",
+      "tmdb_first_air_date": "2003-01-22"
+    },
+    "59": {
+      "title": "PEN15",
+      "tmdb_id": 85702,
+      "poster_path": "/9rbyzSTXnrPHJZ1YEOQDK8gnNm8.jpg",
+      "tmdb_name": "PEN15",
+      "tmdb_first_air_date": "2019-02-08"
+    },
+    "60": {
+      "title": "Peep Show",
+      "tmdb_id": 815,
+      "poster_path": "/6rdoQ0cTjsEQLIwEjhBV8U98oUm.jpg",
+      "tmdb_name": "Peep Show",
+      "tmdb_first_air_date": "2003-09-19"
+    },
+    "61": {
+      "title": "RuPaul's Drag Race",
+      "tmdb_id": 8514,
+      "poster_path": "/ySs9xkTfPgQCUNB2ctOzcMWP14n.jpg",
+      "tmdb_name": "RuPaul's Drag Race",
+      "tmdb_first_air_date": "2009-02-02"
+    },
+    "62": {
+      "title": "Slow Horses",
+      "tmdb_id": 95480,
+      "poster_path": "/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
+      "tmdb_name": "Slow Horses",
+      "tmdb_first_air_date": "2022-04-01"
+    },
+    "63": {
+      "title": "The Thick of It",
+      "tmdb_id": 4507,
+      "poster_path": "/xuOz95tUuXclfnlOID7ejtREYqf.jpg",
+      "tmdb_name": "The Thick of It",
+      "tmdb_first_air_date": "2005-05-19"
+    },
+    "64": {
+      "title": "Anthony Bourdain: Parts Unknown",
+      "tmdb_id": 56305,
+      "poster_path": "/qg7lcydNf8DBVFIFK3XEuccv1jf.jpg",
+      "tmdb_name": "Anthony Bourdain: Parts Unknown",
+      "tmdb_first_air_date": "2013-04-14"
+    },
+    "65": {
+      "title": "Mare of Easttown",
+      "tmdb_id": 115004,
+      "poster_path": "/78aK4Msbr22A5PGa6PZV0pAvdwf.jpg",
+      "tmdb_name": "Mare of Easttown",
+      "tmdb_first_air_date": "2021-04-18"
+    },
+    "66": {
+      "title": "The Rehearsal",
+      "tmdb_id": 204284,
+      "poster_path": "/mIevNYxovnH4sR22qkUmAgS5vdv.jpg",
+      "tmdb_name": "The Rehearsal",
+      "tmdb_first_air_date": "2022-07-15"
+    },
+    "67": {
+      "title": "The Handmaid's Tale",
+      "tmdb_id": 69478,
+      "poster_path": "/eGUT7j3n3rn5yGihlCgwUnD70HV.jpg",
+      "tmdb_name": "The Handmaid's Tale",
+      "tmdb_first_air_date": "2017-04-26"
+    },
+    "68": {
+      "title": "Ozark",
+      "tmdb_id": 69740,
+      "poster_path": "/pCGyPVrI9Fzw6rE1Pvi4BIXF6ET.jpg",
+      "tmdb_name": "Ozark",
+      "tmdb_first_air_date": "2017-07-21"
+    },
+    "69": {
+      "title": "Anthony Bourdain: No Reservations",
+      "tmdb_id": 4533,
+      "poster_path": "/97ZIHh3HfiiS0KNrScRRhxOVzPg.jpg",
+      "tmdb_name": "Anthony Bourdain: No Reservations",
+      "tmdb_first_air_date": "2005-07-25"
+    },
+    "70": {
+      "title": "The Shield",
+      "tmdb_id": 1414,
+      "poster_path": "/AfdZXqqlFsPUEfi6kWWWthxw7Nz.jpg",
+      "tmdb_name": "The Shield",
+      "tmdb_first_air_date": "2002-03-12"
+    },
+    "71": {
+      "title": "Beef",
+      "tmdb_id": 154385,
+      "season": 1,
+      "poster_path": "/qmj4lGU9WSJgFF9mIPUzStsUGnZ.jpg",
+      "tmdb_name": "BEEF",
+      "tmdb_first_air_date": "2023-04-06"
+    },
+    "72": {
+      "title": "Squid Game",
+      "tmdb_id": 93405,
+      "poster_path": "/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg",
+      "tmdb_name": "Squid Game",
+      "tmdb_first_air_date": "2021-09-17"
+    },
+    "73": {
+      "title": "Barry",
+      "tmdb_id": 73107,
+      "poster_path": "/j1XpwD11f0BAEI7pX6UdMhUVX2F.jpg",
+      "tmdb_name": "Barry",
+      "tmdb_first_air_date": "2018-03-25"
+    },
+    "74": {
+      "title": "The Bear",
+      "tmdb_id": 136315,
+      "poster_path": "/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+      "tmdb_name": "The Bear",
+      "tmdb_first_air_date": "2022-06-23"
+    },
+    "75": {
+      "title": "Ted Lasso",
+      "tmdb_id": 97546,
+      "poster_path": "/uRHsiw1wLxPHFXkkv4Ix1s0O6f4.jpg",
+      "tmdb_name": "Ted Lasso",
+      "tmdb_first_air_date": "2020-08-14"
+    },
+    "76": {
+      "title": "Somebody Somewhere",
+      "tmdb_id": 106308,
+      "poster_path": "/1GkoExnlnyTcyGWIoHA4YG8mysc.jpg",
+      "tmdb_name": "Somebody Somewhere",
+      "tmdb_first_air_date": "2022-01-16"
+    },
+    "77": {
+      "title": "Modern Family",
+      "tmdb_id": 1421,
+      "poster_path": "/k5Qg5rgPoKdh3yTJJrLtyoyYGwC.jpg",
+      "tmdb_name": "Modern Family",
+      "tmdb_first_air_date": "2009-09-23"
+    },
+    "78": {
+      "title": "It's Always Sunny in Philadelphia",
+      "tmdb_id": 2710,
+      "poster_path": "/o0tMMK33JqmtpcWw0H41cEr9xQB.jpg",
+      "tmdb_name": "It's Always Sunny in Philadelphia",
+      "tmdb_first_air_date": "2005-08-04"
+    },
+    "79": {
+      "title": "The Good Wife",
+      "tmdb_id": 1435,
+      "poster_path": "/lasNCd45fpPLirlA7QxkuopWro.jpg",
+      "tmdb_name": "The Good Wife",
+      "tmdb_first_air_date": "2009-09-22"
+    },
+    "80": {
+      "title": "How To With John Wilson",
+      "tmdb_id": 110971,
+      "poster_path": "/jpHziYpJniprEFDFwMbOHabgnow.jpg",
+      "tmdb_name": "How To with John Wilson",
+      "tmdb_first_air_date": "2020-10-23"
+    },
+    "81": {
+      "title": "The Queen's Gambit",
+      "tmdb_id": 87739,
+      "poster_path": "/zU0htwkhNvBQdVSIKB9s6hgVeFK.jpg",
+      "tmdb_name": "The Queen's Gambit",
+      "tmdb_first_air_date": "2020-10-23"
+    },
+    "82": {
+      "title": "Better Things",
+      "tmdb_id": 66859,
+      "poster_path": "/oydV7sWkFSBvHK57DfbPZzz4aDJ.jpg",
+      "tmdb_name": "Better Things",
+      "tmdb_first_air_date": "2016-09-08"
+    },
+    "83": {
+      "title": "Justified",
+      "tmdb_id": 1436,
+      "poster_path": "/ie1quhMk09lDtvtAyQAHTu09R9Z.jpg",
+      "tmdb_name": "Justified",
+      "tmdb_first_air_date": "2010-03-16"
+    },
+    "84": {
+      "title": "Planet Earth",
+      "tmdb_id": 1044,
+      "poster_path": "/bNcNxUtZ520d5de5s78onoiSiwQ.jpg",
+      "tmdb_name": "Planet Earth",
+      "tmdb_first_air_date": "2006-03-05"
+    },
+    "85": {
+      "title": "The Great British Baking Show",
+      "tmdb_id": 34549,
+      "poster_path": "/bNa02AorKSBRfWfVPmsL7SJrdfs.jpg",
+      "tmdb_name": "The Great British Bake Off",
+      "tmdb_first_air_date": "2010-08-17"
+    },
+    "86": {
+      "title": "Shogun",
+      "tmdb_id": 126308,
+      "poster_path": "/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+      "tmdb_name": "Shōgun",
+      "tmdb_first_air_date": "2024-02-27"
+    },
+    "87": {
+      "title": "Reservation Dogs",
+      "tmdb_id": 95215,
+      "poster_path": "/t6hqwD5oQRGgNrZKN71BQYxteC1.jpg",
+      "tmdb_name": "Reservation Dogs",
+      "tmdb_first_air_date": "2021-08-09"
+    },
+    "88": {
+      "title": "Dexter",
+      "tmdb_id": 1405,
+      "poster_path": "/q8dWfc4JwQuv3HayIZeO84jAXED.jpg",
+      "tmdb_name": "Dexter",
+      "tmdb_first_air_date": "2006-10-01"
+    },
+    "89": {
+      "title": "Baby Reindeer",
+      "tmdb_id": 241259,
+      "poster_path": "/tN9OcbkAOPwHSr1sgMornZtQZBx.jpg",
+      "tmdb_name": "Baby Reindeer",
+      "tmdb_first_air_date": "2024-04-11"
+    },
+    "90": {
+      "title": "Eastbound & Down",
+      "tmdb_id": 8624,
+      "poster_path": "/gLbk34xxqd31mLjaPnBMs7Fyse.jpg",
+      "tmdb_name": "Eastbound & Down",
+      "tmdb_first_air_date": "2009-02-15"
+    },
+    "91": {
+      "title": "Catastrophe",
+      "tmdb_id": 61920,
+      "poster_path": "/2saxUzvXv2b0FgjuzAqItH5bH0x.jpg",
+      "tmdb_name": "Catastrophe",
+      "tmdb_first_air_date": "2015-01-19"
+    },
+    "92": {
+      "title": "The Night Of",
+      "tmdb_id": 66276,
+      "poster_path": "/q13XJHdnsmxQL9rXRcnNDrZGHjO.jpg",
+      "tmdb_name": "The Night Of",
+      "tmdb_first_air_date": "2016-07-10"
+    },
+    "93": {
+      "title": "Station Eleven",
+      "tmdb_id": 90972,
+      "poster_path": "/xWlhMOzRxUpu4uzkWcDQOaESCE.jpg",
+      "tmdb_name": "Station Eleven",
+      "tmdb_first_air_date": "2021-12-16"
+    },
+    "94": {
+      "title": "The Diplomat",
+      "tmdb_id": 203857,
+      "poster_path": "/cOKXV0FalCYixNmZYCfHXgyQ0VX.jpg",
+      "tmdb_name": "The Diplomat",
+      "tmdb_first_air_date": "2023-04-20"
+    },
+    "95": {
+      "title": "House",
+      "tmdb_id": 1408,
+      "poster_path": "/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
+      "tmdb_name": "House",
+      "tmdb_first_air_date": "2004-11-16"
+    },
+    "96": {
+      "title": "Halt and Catch Fire",
+      "tmdb_id": 59659,
+      "poster_path": "/AtKo2gANo2QBgZN9ebTAa8hXnvv.jpg",
+      "tmdb_name": "Halt and Catch Fire",
+      "tmdb_first_air_date": "2014-06-01"
+    },
+    "97": {
+      "title": "Community",
+      "tmdb_id": 18347,
+      "poster_path": "/3KUjDt8XY7w2Ku70UE0SECmv1zP.jpg",
+      "tmdb_name": "Community",
+      "tmdb_first_air_date": "2009-09-17"
+    },
+    "98": {
+      "title": "The OA",
+      "tmdb_id": 69061,
+      "poster_path": "/rueY4slMeKtTGitm0raFUJvgaa5.jpg",
+      "tmdb_name": "The OA",
+      "tmdb_first_air_date": "2016-12-16"
+    },
+    "99": {
+      "title": "Gilmore Girls",
+      "tmdb_id": 4586,
+      "poster_path": "/gwtzCwU2wdLLf8oejQu2TINiWfQ.jpg",
+      "tmdb_name": "Gilmore Girls",
+      "tmdb_first_air_date": "2000-10-05"
+    },
+    "100": {
+      "title": "Scandal",
+      "tmdb_id": 39269,
+      "poster_path": "/4XmF8PMSqtHCGNoL15oHbjr5ZuO.jpg",
+      "tmdb_name": "Scandal",
+      "tmdb_first_air_date": "2012-04-05"
+    }
+  }
+}

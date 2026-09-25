@@ -1,0 +1,14 @@
+{
+  "97": { "title": "Community", "tmdb_id": 18347, "reason": "pin: 'Community: Webisodes' (288057) is also 2009" },
+  "94": { "title": "The Diplomat", "tmdb_id": 203857, "reason": "two 2023 'The Diplomat's; 203762 is the UK Alibi drama" },
+  "86": { "title": "Shogun", "tmdb_id": 126308, "reason": "pin: the 1980 miniseries shares the name" },
+  "85": { "title": "The Great British Baking Show", "tmdb_id": 34549, "reason": "US title; TMDB splits the BBC era (34549, 2010–16) from Channel 4 (87012, 2017–)" },
+  "84": { "title": "Planet Earth", "tmdb_id": 1044, "reason": "'Planet Earth: The Future' is also 2006; II and III are separate ids" },
+  "71": { "title": "Beef", "tmdb_id": 154385, "season": 1, "reason": "now an anthology; the NYT ranks season 1 only" },
+  "57": { "title": "I Think You Should Leave", "tmdb_id": 88728, "reason": "TMDB name is 'I Think You Should Leave with Tim Robinson'" },
+  "47": { "title": "Twin Peaks: The Return", "tmdb_id": 1920, "season": 3, "reason": "no separate id; filed as season 3 of the 1990 Twin Peaks" },
+  "37": { "title": "Battlestar Galactica", "tmdb_id": 1972, "reason": "TMDB dates it 2004 (UK premiere), the NYT 2005; 71365 is the 2003 miniseries" },
+  "35": { "title": "True Detective", "tmdb_id": 46648, "season": 1, "reason": "anthology; the NYT ranks season 1 only" },
+  "16": { "title": "The Office (U.K.)", "tmdb_id": 2996, "reason": "TMDB name is 'The Office' (2001)" },
+  "11": { "title": "The Office (U.S.)", "tmdb_id": 2316, "reason": "TMDB name is 'The Office' (2005)" }
+}
