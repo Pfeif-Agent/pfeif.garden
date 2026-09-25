@@ -1,5 +1,5 @@
 // tv-elo rating model: Weng–Lin Thurstone–Mosteller (τ = 0) rebuilt by replaying the vote log, Monte-Carlo top-K
-// probabilities, confidence-first no-repeat pairing, the stop rule and a monotone progress number.
+// probabilities, place-confidence no-repeat pairing over the whole list, the Top 10 milestone and whole-list progress.
 const BETA = 1, SIGMA0 = 2, KAPPA = 1e-4;
 export type R = { mu: number; s2: number };
 
@@ -51,27 +51,44 @@ export function stats(r: Map<number, R>, draws = 200): Map<number, Stat> {
   }));
 }
 
-// Stop rule B: after ≥40 votes, the expected number of the shown top 10 outside the true top 15 is ≤ 1; or 150 votes.
+// The Top 10 milestone (unlocks the Reveal). Stop rule B: after ≥40 votes, the expected number of the shown top 10
+// outside the true top 15 is ≤ 1; or 150 votes as a fallback so nobody waits forever for the Reveal.
 export function readiness(r: Map<number, R>, s: Map<number, Stat>, votes: number) {
-  const ids = ranked(r), n = ids.length, K = topK(n);
+  const ids = ranked(r), K = topK(ids.length);
   const E = ids.slice(0, K).reduce((acc, id) => acc + (1 - s.get(id)!.p15), 0);
-  const E0 = K * (1 - 15 / n);
-  const cert = E0 > 1 ? Math.min(1, Math.max(0, (E0 - E) / (E0 - 1))) : Math.min(1, votes / 40);
-  const ready = (votes >= 40 && E <= 1) || votes >= 150;
-  // Certainty can't outrun the 40-vote floor, and the bar only reaches 100% when Ready.
-  return { ready, progress: ready ? 1 : Math.min(0.99, Math.max(Math.min(cert, votes / 40), votes / 150)) };
+  return { ready: (votes >= 40 && E <= 1) || votes >= 150 };
 }
 
 export const pairKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 
-// Confidence = how much of the starting doubt about a show's side of the top-10 line is gone, 0–1. The baseline is the
-// pool's own odds (10 of 100 → 10%, 10 of 55 → 18%), so an unvoted show is 0 and it rises as votes push P(top 10) to 0 or 1.
-// Settled at 0.5: with the full pool, that's P(top 10) ≤ 5% or ≥ 95%.
-export const confidence = (s: Stat, n: number) => Math.min(1, Math.max(0, 1 - Math.min(s.p10, 1 - s.p10) / (topK(n) / n)));
-export const SETTLED = 0.5;
+// Place confidence: how sure the game is of a show's place in the whole list, 0–1. It compares the show's likely-rank
+// range (10th–90th percentile) with the range when nothing is known (every order equally likely: ~80% of the pool).
+// No votes → 0; pinned to one spot → 1.
+export const placeConfidence = (s: Stat, n: number) => (n < 3 ? 1 : Math.min(1, Math.max(0, 1 - (s.hi - s.lo) / (0.8 * (n - 1)))));
 
-// `recent` is every pair dealt so far, oldest first. A show counts as "just seen" until every other unsettled show
-// has had a turn: it stays out for |unsettled| / 2 deals (two shows per deal), and never comes back to back.
+// A show is settled only with at least MIN_VOTES votes of its own (so one unlucky matchup can't bench it) and a
+// likely-rank range narrow enough. SETTLED = 0.5 won a simulation against 0.6 and 0.7 (56 seen shows, 12 players):
+// every show settled by a median 235 votes, and whole-list rank correlation reached 0.83 at 250 votes and 0.90 at 400.
+export const MIN_VOTES = 5;
+export const SETTLED = 0.5;
+export const isSettled = (conf: number, votes: number) => votes >= MIN_VOTES && conf >= SETTLED;
+
+// Whole-list progress, 0–1: each show's way toward settled (votes and confidence both count), averaged over the pool.
+export function listProgress(r: Map<number, R>, s: Map<number, Stat>, counts: Map<number, number>) {
+  const ids = [...r.keys()];
+  if (ids.length < 2) return 1;
+  const each = (i: number) => Math.min(1, (counts.get(i) ?? 0) / MIN_VOTES) * Math.min(1, placeConfidence(s.get(i)!, ids.length) / SETTLED);
+  return ids.reduce((acc, i) => acc + each(i), 0) / ids.length;
+}
+
+// Votes each active show has taken part in (votes touching a removed show don't count, as in replay).
+export function voteCounts(votes: [number, number][], active: Set<number>) {
+  const c = new Map<number, number>();
+  for (const [a, b] of votes) if (active.has(a) && active.has(b)) { c.set(a, (c.get(a) ?? 0) + 1); c.set(b, (c.get(b) ?? 0) + 1); }
+  return c;
+}
+
+// `recent` is every pair dealt so far, oldest first. A show counts as "just seen" for the last `turns` deals.
 function freshOf(ids: number[], recent: [number, number][], turns: number) {
   const seen = new Set(recent.slice(-Math.max(1, turns)).flat());
   return ids.filter((i) => !seen.has(i));
@@ -84,16 +101,26 @@ function nearest(r: Map<number, R>, a: number, cands: number[], cool: Set<string
   return by.find((c) => !cool.has(pairKey(a, c))) ?? by[0] ?? null;
 }
 
-// Phase 1: the least-confident unsettled show meets the closest-rated unsettled show that hasn't had its turn.
-// Phase 2, once every show is settled (≥95%): neighbours in the top K+2 with the most uncertain outcome, to pin the order.
-export function nextPair(r: Map<number, R>, s: Map<number, Stat>, recent: [number, number][], cool: Set<string>): [number, number] | null {
+type Pairing = { r: Map<number, R>; s: Map<number, Stat>; counts: Map<number, number>; recent: [number, number][]; cool: Set<string> };
+
+function unsettledOf({ r, s, counts }: Pairing, ids: number[], n: number) {
+  const conf = (i: number) => placeConfidence(s.get(i)!, n), votes = (i: number) => counts.get(i) ?? 0;
+  return ids.filter((i) => !isSettled(conf(i), votes(i))).sort((a, b) => conf(a) - conf(b) || votes(a) - votes(b));
+}
+
+// Phase 1: the least-confident unsettled show meets the closest-rated unsettled show that hasn't had its turn; a show
+// returns only after every other unsettled show has appeared (|unsettled| / 2 deals), and never back to back.
+// Phase 2, once every show is settled: neighbours anywhere in the list with the most uncertain outcome, preferring
+// shows that haven't been on screen lately, to sharpen the whole order.
+export function nextPair(p: Pairing): [number, number] | null {
+  const { r, recent, cool } = p;
   const ids = ranked(r);
   if (ids.length < 2) return null;
-  const conf = (i: number) => confidence(s.get(i)!, ids.length), sd = (i: number) => Math.sqrt(r.get(i)!.s2);
-  const unsettled = ids.filter((i) => conf(i) < SETTLED).sort((a, b) => conf(a) - conf(b) || sd(b) - sd(a));
+  const sd = (i: number) => Math.sqrt(r.get(i)!.s2), m = (i: number) => r.get(i)!.mu;
   const last = new Set(recent.at(-1) ?? []);
   const flip = (a: number, b: number): [number, number] => (Math.random() < 0.5 ? [a, b] : [b, a]);
 
+  const unsettled = unsettledOf(p, ids, ids.length);
   if (unsettled.length) {
     let fresh = freshOf(unsettled, recent, Math.floor(unsettled.length / 2));
     if (fresh.length < 2) fresh = unsettled.filter((i) => !last.has(i));
@@ -104,21 +131,22 @@ export function nextPair(r: Map<number, R>, s: Map<number, Stat>, recent: [numbe
     }
   }
 
-  const K = topK(ids.length), m = (i: number) => r.get(i)!.mu;
-  const top = ids.slice(0, K + 2).filter((i) => !last.has(i));
-  const pairs = top.slice(1).map((b, k) => [top[k], b] as [number, number])
-    .filter(([a, b]) => !cool.has(pairKey(a, b)))
-    .sort(([a, b], [c, d]) => Math.abs(m(a) - m(b)) / Math.hypot(sd(a), sd(b)) - Math.abs(m(c) - m(d)) / Math.hypot(sd(c), sd(d)));
+  const rested = new Set(freshOf(ids, recent, Math.floor(ids.length / 4)));
+  const doubt = ([a, b]: [number, number]) => Math.abs(m(a) - m(b)) / Math.hypot(sd(a), sd(b));
+  const pairs = ids.slice(1).map((b, k) => [ids[k], b] as [number, number])
+    .filter(([a, b]) => !last.has(a) && !last.has(b) && !cool.has(pairKey(a, b)))
+    .sort((x, y) => Number(!(rested.has(x[0]) && rested.has(x[1]))) - Number(!(rested.has(y[0]) && rested.has(y[1]))) || doubt(x) - doubt(y));
   if (pairs.length) return flip(...pairs[0]);
   const rest = ids.filter((i) => !last.has(i));
   return rest.length >= 2 ? flip(rest[0], rest[1]) : flip(ids[0], ids[1]);
 }
 
 // After "haven't seen": keep the survivor and give it the closest-rated opponent that hasn't just been seen.
-export function counterpart(r: Map<number, R>, s: Map<number, Stat>, survivor: number, recent: [number, number][], cool: Set<string>): number | null {
+export function counterpart(p: Pairing, survivor: number): number | null {
+  const { r, recent, cool } = p;
   const ids = ranked(r).filter((i) => i !== survivor);
   if (!ids.length) return null;
-  const unsettled = ids.filter((i) => confidence(s.get(i)!, ids.length + 1) < SETTLED);
+  const unsettled = unsettledOf(p, ids, ids.length + 1);
   const fresh = freshOf(unsettled, recent, Math.floor(unsettled.length / 2));
   const last = new Set<number>(recent.at(-1) ?? []);
   const notLast = ids.filter((i) => !last.has(i));

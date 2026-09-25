@@ -1,15 +1,16 @@
 // The React face of the tv-elo engine: game state saved per visitor in localStorage (rules in save.ts).
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import shows from '../../data/tv-elo/shows.json';
-import { act, autoplay, fresh, ratingsOf, type GameState, type Side } from './game.ts';
-import { ranked, readiness, stats, type R } from './model.ts';
+import { act, autoplay, countsOf, fresh, ratingsOf, type GameState, type Side } from './game.ts';
+import { placeConfidence, ranked, readiness, stats, type R } from './model.ts';
 import { restore, SAVE_KEY, serialize } from './save.ts';
 
 export type Show = { rank: number; title: string; years: string };
 export const SHOWS = shows as Show[];
 export const byRank = new Map(SHOWS.map((s) => [s.rank, s]));
 
-export type Row = { rank: number; show: Show; r: R; p10: number; lo: number; hi: number };
+// lo–hi is the show's likely place (10th–90th percentile); conf is how sure the game is of it (0–1).
+export type Row = { rank: number; show: Show; r: R; lo: number; hi: number; conf: number; votes: number };
 
 function load() {
   let raw: string | null = null;
@@ -24,8 +25,11 @@ export function useGame() {
   useEffect(() => { try { localStorage.setItem(SAVE_KEY, serialize(s, SHOWS)); } catch { /* storage unavailable */ } }, [s]);
 
   const derived = useMemo(() => {
-    const r = ratingsOf(s), st = stats(r);
-    const rows: Row[] = ranked(r).map((id) => ({ rank: id, show: byRank.get(id)!, r: r.get(id)!, ...st.get(id)! }));
+    const r = ratingsOf(s), st = stats(r), counts = countsOf(s), n = r.size;
+    const rows: Row[] = ranked(r).map((id) => {
+      const { lo, hi } = st.get(id)!;
+      return { rank: id, show: byRank.get(id)!, r: r.get(id)!, lo, hi, conf: placeConfidence(st.get(id)!, n), votes: counts.get(id) ?? 0 };
+    });
     return { rows, ready: readiness(r, st, s.votes.length).ready };
   }, [s.votes, s.removed, s.order]);
 

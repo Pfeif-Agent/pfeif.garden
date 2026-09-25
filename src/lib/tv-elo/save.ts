@@ -5,14 +5,17 @@
 import { fresh, redeal, settle, type GameState, type Pair } from './game.ts';
 
 export const SAVE_KEY = 'tv-elo-game';
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 const RESET_NOTICE = 'We updated the game and couldn’t keep your saved votes, so this is a fresh start.';
 
 type ShowRef = { rank: number; title: string };
 type Save = { v: number; titles: Record<string, string>; game: GameState };
 
 // MIGRATIONS[n] turns a version-n save into a version-(n+1) save. Add one whenever the format changes.
-const MIGRATIONS: Record<number, (save: Save) => Save> = {};
+const MIGRATIONS: Record<number, (save: Save) => Save> = {
+  // v2: progress now measures the whole list, not the top 10. Keep every vote; recompute progress from scratch.
+  1: (save) => ({ ...save, v: 2, game: isGame(save.game) ? settle({ ...save.game, progress: 0 }) : save.game }),
+};
 
 export function serialize(game: GameState, shows: ShowRef[]): string {
   const save: Save = { v: SAVE_VERSION, titles: Object.fromEntries(shows.map((s) => [s.rank, s.title])), game };
@@ -29,11 +32,13 @@ export function restore(raw: string | null, shows: ShowRef[]): Loaded {
   let save: Save;
   try { save = JSON.parse(raw); } catch { return reset; }
   if (!save || typeof save.v !== 'number' || save.v > SAVE_VERSION) return reset;
-  while (save.v < SAVE_VERSION) {
-    const migrate = MIGRATIONS[save.v];
-    if (!migrate) return reset;
-    save = migrate(save);
-  }
+  try {
+    while (save.v < SAVE_VERSION) {
+      const migrate = MIGRATIONS[save.v];
+      if (!migrate) return reset;
+      save = migrate(save);
+    }
+  } catch { return reset; }
   if (!isGame(save.game) || !save.titles || typeof save.titles !== 'object') return reset;
 
   return { game: reconcile(save.game, save.titles, shows), notice: null };

@@ -27,11 +27,13 @@ export function Header({ game, tab, onTab }: { game: Game; tab: Tab; onTab: (t: 
             {seg('vote', 'Vote')}
             {seg('list', 'Your list', game.ready)}
           </div>
+          {/* Whole-list confidence; green once the top 10 is ready (the Reveal is unlocked). */}
           <span
             role="status"
+            aria-label={`Your list is ${Math.round(game.progress * 100)}% settled${game.ready ? '; your top 10 is ready' : ''}`}
             className={`shrink-0 rounded-full px-3 py-2.5 font-mono text-xs font-bold tabular-nums transition-colors ${game.ready ? 'bg-emerald-500 text-base-950' : 'bg-warm-400 text-base-950'}`}
           >
-            {game.ready ? 'Ready ✓' : `${Math.round(game.progress * 100)}%`}
+            {Math.round(game.progress * 100)}%
           </span>
         </div>
       </div>

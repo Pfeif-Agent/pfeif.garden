@@ -1,6 +1,6 @@
 // tv-elo game state and actions, framework-free. The vote log is the source of truth: ratings are always rebuilt
 // by replaying it (never patched in place), which is what makes "haven't seen", restore and save migration safe.
-import { counterpart, nextPair, pairKey, readiness, replay, stats } from './model.ts';
+import { counterpart, listProgress, nextPair, pairKey, replay, stats, voteCounts } from './model.ts';
 
 export type Side = 0 | 1;
 export type Pair = [number, number];
@@ -21,17 +21,18 @@ const activeOf = (st: GameState) => new Set(st.order.filter((r) => !st.removed.i
 export const ratingsOf = (st: GameState) => replay(st.votes, st.order, activeOf(st));
 const recentOf = (st: GameState) => st.dealt.map((d) => d.key.split('-').map(Number) as Pair);
 const coolOf = (st: GameState) => new Set(st.dealt.filter((d) => d.at > st.votes.length - 12).map((d) => d.key));
-const pairOf = (st: GameState) => { const r = ratingsOf(st); return nextPair(r, stats(r), recentOf(st), coolOf(st)); };
+export const countsOf = (st: GameState) => voteCounts(st.votes, activeOf(st));
+const pairingOf = (st: GameState) => { const r = ratingsOf(st); return { r, s: stats(r), counts: countsOf(st), recent: recentOf(st), cool: coolOf(st) }; };
+const pairOf = (st: GameState) => nextPair(pairingOf(st));
 
 function deal(st: GameState, pair: Pair | null): GameState {
   return { ...st, pair, dealt: pair ? [...st.dealt, { key: pairKey(pair[0], pair[1]), at: st.votes.length }] : st.dealt };
 }
 
-// Progress only moves forward: the stored value is the high-water mark.
+// Whole-list progress (the pill) only moves forward: the stored value is the high-water mark.
 export function settle(st: GameState): GameState {
   const r = ratingsOf(st);
-  const { progress } = readiness(r, stats(r), st.votes.length);
-  return { ...st, progress: Math.max(st.progress, progress) };
+  return { ...st, progress: Math.max(st.progress, listProgress(r, stats(r), countsOf(st))) };
 }
 
 // Deal a new pair when the current one is missing or names a show that's no longer active.
@@ -62,8 +63,7 @@ export const act = {
     if (!st.pair) return st;
     const gone = st.pair[side], keep = st.pair[1 - side];
     const next = settle({ ...st, removed: [...st.removed, gone], log: [...st.log, { kind: 'unseen', rank: gone }] });
-    const r = ratingsOf(next);
-    const c = counterpart(r, stats(r), keep, recentOf(next), coolOf(next));
+    const c = counterpart(pairingOf(next), keep);
     return deal(next, c === null ? null : side === 0 ? [c, keep] : [keep, c]);
   },
   restore(st: GameState, rank: number): GameState {

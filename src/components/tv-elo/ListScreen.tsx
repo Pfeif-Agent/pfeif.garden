@@ -6,8 +6,16 @@ import { poster } from '../../lib/tv-elo/posters.ts';
 import { HEADER_PAD } from './Header.tsx';
 
 const NYT_URL = 'https://www.nytimes.com/interactive/2026/arts/television/best-tv-shows-21st-century.html';
-const pct = (p: number) => `${Math.min(99, Math.round(p * 100))}% sure`;
-const range = (r: Row) => (r.lo === r.hi ? `#${r.lo}` : `#${r.lo}–#${r.hi}`);
+const likely = (r: Row) => (r.lo === r.hi ? `likely #${r.lo}` : `likely #${r.lo}–#${r.hi}`);
+
+// How sure the game is of this show's place: a small bar, full when it's pinned to one spot.
+function Sure({ row, className = '' }: { row: Row; className?: string }) {
+  return (
+    <span className={`inline-block h-1 w-10 rounded-full bg-base-500 overflow-hidden align-middle ${className}`} role="img" aria-label={`${Math.round(row.conf * 100)}% sure of its place`}>
+      <span className="block h-full bg-base-100" style={{ width: `${Math.round(row.conf * 100)}%` }} />
+    </span>
+  );
+}
 
 // Pools of 12 or fewer reveal the whole ranked pool; otherwise the top 10.
 const small = (game: Game) => game.pool.length <= 12;
@@ -27,7 +35,7 @@ function Reveal({ game }: { game: Game }) {
             <img src={poster(row.rank)} alt={row.show.title} className="w-full aspect-[2/3] object-cover" />
             <span className="absolute top-1.5 left-1.5 size-9 flex items-center justify-center rounded-full bg-warm-400 text-base-950 font-display text-xl font-extrabold">{i + 1}</span>
             <span className="absolute top-1.5 right-1.5 rounded-[4px] bg-black/70 px-1.5 py-0.5 font-mono text-[10px] tabular-nums">NYT #{row.rank}</span>
-            <span className="absolute bottom-1.5 inset-x-1.5 rounded-[4px] bg-black/70 px-1.5 py-0.5 font-mono text-[10px] text-center">{pct(row.p10)}</span>
+            <span className="absolute bottom-1.5 inset-x-1.5 flex items-center justify-center gap-1.5 rounded-[4px] bg-black/70 px-1.5 py-1 font-mono text-[10px]">{likely(row)} <Sure row={row} /></span>
           </li>
         ))}
       </ol>
@@ -49,7 +57,7 @@ function WholeList({ game, title }: { game: Game; title: string }) {
             <img src={poster(row.rank, 'w92')} alt="" className="w-9 aspect-[2/3] rounded-[4px] object-cover bg-base-700" />
             <div className="min-w-0 flex-1">
               <div className="font-display text-lg leading-tight truncate">{row.show.title}</div>
-              <div className="font-mono text-[10px] text-base-300 tabular-nums">{pct(row.p10)} top 10 · range {range(row)}</div>
+              <div className="flex items-center gap-2 font-mono text-[10px] text-base-300 tabular-nums">{likely(row)} <Sure row={row} /></div>
             </div>
             <span className="rounded-[4px] bg-base-700 px-1.5 py-0.5 font-mono text-[10px] tabular-nums">NYT #{row.rank}</span>
           </li>
@@ -116,7 +124,7 @@ export function ListScreen({ game }: { game: Game }) {
         </>
       ) : (
         <>
-          <p className="px-4 py-4 text-sm text-base-200">Your top 10 unlocks as you vote — you’re {Math.round(game.progress * 100)}% of the way there.</p>
+          <p className="px-4 py-4 text-sm text-base-200">Your top 10 unlocks as you vote. Every show needs a few matchups before its place is clear.</p>
           <WholeList game={game} title="Your list so far" />
         </>
       )}

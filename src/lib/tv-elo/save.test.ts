@@ -73,3 +73,14 @@ test('a show taken off the list is dropped; a show added to it joins the game', 
   assert.ok(game.order.includes(21));
   assert.ok(game.pair && !game.pair.includes(20), 'a matchup naming a dropped show is re-dealt');
 });
+
+test('a version-1 save converts: votes kept, progress recomputed for the whole list', () => {
+  const st = played(8);
+  const v1 = JSON.stringify({ v: 1, titles: Object.fromEntries(SHOWS.map((s) => [s.rank, s.title])), game: { ...st, progress: 1 } });
+  const { game, notice } = restore(v1, SHOWS);
+  assert.equal(notice, null);
+  assert.deepEqual(game.votes, st.votes);
+  assert.deepEqual(game.removed, st.removed);
+  assert.ok(game.progress < 1, `progress should be recomputed, got ${game.progress}`);
+  assert.equal(JSON.parse(serialize(game, SHOWS)).v, SAVE_VERSION);
+});
