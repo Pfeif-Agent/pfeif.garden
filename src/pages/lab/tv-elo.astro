@@ -1,0 +1,32 @@
+---
+// tv-elo — head-to-head matchups over the NYT's 100 Best TV Shows of the 21st Century until your top 10 settles.
+// Standalone full-screen React page (like sxsw26); all state lives in the visitor's browser.
+import TvElo from '../../components/tv-elo/TvElo.tsx';
+import { TMDB_FETCHED_AT } from '../../lib/tv-elo/posters.ts';
+import '../../styles/global.css';
+
+// TMDB's terms: cached data must be refreshed within 6 months. Re-run `pnpm tv-elo:tmdb` and commit.
+const ageDays = (Date.now() - Date.parse(TMDB_FETCHED_AT)) / 86400000;
+if (ageDays > 150) console.warn(`[tv-elo] TMDB data is ${Math.round(ageDays)} days old (fetched ${TMDB_FETCHED_AT}). Run \`pnpm tv-elo:tmdb\` and commit before it passes 6 months.`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>tv-elo · pfeif.garden</title>
+    <meta name="description" content="Head-to-head matchups over the NYT's 100 Best TV Shows of the 21st Century until your own top 10 settles." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#13141a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    />
+  </head>
+  <body>
+    <TvElo client:only="react" />
+  </body>
+</html>

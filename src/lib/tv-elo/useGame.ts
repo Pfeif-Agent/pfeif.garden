@@ -39,6 +39,8 @@ export function useGame() {
     unseen: useCallback((side: Side) => set((st) => act.unseen(st, side)), []),
     restore: useCallback((rank: number) => set((st) => act.restore(st, rank)), []),
     ackReady: useCallback(() => set((st) => act.ackReady(st)), []),
+    // The shows in either possible next matchup (one per way this vote could go), for preloading posters.
+    upcoming: useCallback(() => [act.pick(s, 0).pair, act.pick(s, 1).pair].flatMap((p) => p ?? []), [s]),
     // Start over: the only way a saved game is reset.
     reset: useCallback(() => set(fresh(SHOWS.map((x) => x.rank))), []),
     autoplay: import.meta.env.DEV ? (n: number) => set((st) => autoplay(st, n)) : undefined,

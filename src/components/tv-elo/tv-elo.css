@@ -1,0 +1,17 @@
+/*
+ * tv-elo — sits on the site's tokens (global.css) but is a game, not prose.
+ * Look: dark-only, Barlow for UI, yellow means "your result".
+ */
+
+/* global.css sets p/li in Newsreader and links in yellow; neither belongs in the game. */
+.tv-elo :where(p, li) { font-family: var(--font-sans); line-height: inherit; }
+.tv-elo :where(a) { color: inherit; text-decoration-color: currentColor; }
+.tv-elo :where(a:hover) { color: var(--color-base-50); }
+
+/* Never use the class name `grid` here: the site's unlayered .grid composition overrides Tailwind's grid-cols-*. */
+
+/* Cards fly past the screen edge; clip so they never widen the layout (it stretched the fixed header on phones). */
+html:has(.tv-elo), html:has(.tv-elo) body { overflow-x: clip; overscroll-behavior: none; background: var(--color-base-900); }
+
+.tv-elo { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.tv-elo img { -webkit-user-drag: none; pointer-events: none; }
