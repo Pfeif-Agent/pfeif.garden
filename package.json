@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test --experimental-strip-types --no-warnings 'src/lib/**/*.test.ts'"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.0",
@@ -24,6 +25,9 @@
   "packageManager": "pnpm@10.32.1",
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@types/node": "^22.20.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
     "typescript": "^6.0.3"
   }
 }

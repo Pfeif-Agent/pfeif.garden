@@ -1,0 +1,48 @@
+// The React face of the tv-elo engine: game state saved per visitor in localStorage (rules in save.ts).
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import shows from '../../data/tv-elo/shows.json';
+import { act, autoplay, fresh, ratingsOf, type GameState, type Side } from './game.ts';
+import { ranked, readiness, stats, type R } from './model.ts';
+import { restore, SAVE_KEY, serialize } from './save.ts';
+
+export type Show = { rank: number; title: string; years: string };
+export const SHOWS = shows as Show[];
+export const byRank = new Map(SHOWS.map((s) => [s.rank, s]));
+
+export type Row = { rank: number; show: Show; r: R; p10: number; lo: number; hi: number };
+
+function load() {
+  let raw: string | null = null;
+  try { raw = localStorage.getItem(SAVE_KEY); } catch { /* storage unavailable: play without saving */ }
+  return restore(raw, SHOWS);
+}
+
+export function useGame() {
+  const [{ initial, notice: loadNotice }] = useState(() => { const l = load(); return { initial: l.game, notice: l.notice }; });
+  const [s, set] = useState<GameState>(initial);
+  const [notice, setNotice] = useState<string | null>(loadNotice);
+  useEffect(() => { try { localStorage.setItem(SAVE_KEY, serialize(s, SHOWS)); } catch { /* storage unavailable */ } }, [s]);
+
+  const derived = useMemo(() => {
+    const r = ratingsOf(s), st = stats(r);
+    const rows: Row[] = ranked(r).map((id) => ({ rank: id, show: byRank.get(id)!, r: r.get(id)!, ...st.get(id)! }));
+    return { rows, ready: readiness(r, st, s.votes.length).ready };
+  }, [s.votes, s.removed, s.order]);
+
+  return {
+    ...s, ...derived,
+    pool: derived.rows.map((x) => x.rank),
+    notice,
+    dismissNotice: useCallback(() => setNotice(null), []),
+    pick: useCallback((side: Side) => set((st) => act.pick(st, side)), []),
+    skip: useCallback(() => set((st) => act.skip(st)), []),
+    unseen: useCallback((side: Side) => set((st) => act.unseen(st, side)), []),
+    restore: useCallback((rank: number) => set((st) => act.restore(st, rank)), []),
+    ackReady: useCallback(() => set((st) => act.ackReady(st)), []),
+    // Start over: the only way a saved game is reset.
+    reset: useCallback(() => set(fresh(SHOWS.map((x) => x.rank))), []),
+    autoplay: import.meta.env.DEV ? (n: number) => set((st) => autoplay(st, n)) : undefined,
+  };
+}
+
+export type Game = ReturnType<typeof useGame>;
